@@ -1,8 +1,10 @@
-# security-threat-model
+# Security threat model
 
-**The failure this prevents:** ask an agent for a "security review" and you get OWASP-flavored boilerplate — ten generic risks, none traceable to your code, with "validate all inputs" as the remediation plan. It reads like security and proves nothing. The opposite failure is just as common: a wall of theoretical threats from an imaginary attacker with unlimited access, inflating severity until the report is unactionable.
+[Episode 1 walkthrough](../../episodes/01-codex-skills/) · [Read on Medium (members)](https://appnologyjames.medium.com/the-anatomy-of-a-perfect-chatgpt-skill-9f7e0ff97b40) · [Complete skill](../../skills/security-threat-model/) · [All skills](./README.md)
 
-This skill produces a threat model that is *specific*: every component cited to a file, every threat traced through a real boundary to a real asset, every severity justified, and the attacker explicitly told what they *cannot* do.
+A reviewer tells you that customers have to sign in to download their documents. How do you know the reviewer checked which documents each customer can see?
+
+The `security-threat-model` skill asks for the files behind each claim, the data or system at risk and the reason for each priority. [Try the portal exercise](../../episodes/01-codex-skills/#try-one-rule-in-chatgpt) to see how one extra piece of evidence changes a conclusion.
 
 ## Video
 
@@ -50,12 +52,9 @@ The good version names the entrypoint, boundary, asset, class, likelihood, impac
 
 ## Install
 
-```bash
-scripts/install-skill.sh security-threat-model
-node ~/.codex/skills/security-threat-model/scripts/threat-model-report-check.mjs <target>-threat-model.md
-```
+Follow the [Codex installation steps](../../README.md#quickstart). The installer replaces a skill folder with the same name, so review any existing copy first.
 
-Triggers on threat-modeling and attack-surface requests, and via escalation from the other gates.
+Use the [example prompt and sample report check](../../episodes/01-codex-skills/#try-the-complete-skill-in-codex) to get started. Other skills can also request this review when they encounter sensitive features.
 
 ## Adapt it
 
@@ -66,3 +65,5 @@ Triggers on threat-modeling and attack-surface requests, and via escalation from
 ## Provenance
 
 The role this skill plays was originally filled in the private setup by the Apache-2.0 curated `security-threat-model` skill from [openai/skills](https://github.com/openai/skills) (curated by Trail of Bits) — worth a look in its own right. This skill is a from-scratch rewrite in this library's house style — its own structure, text, taxonomies, and completion contract — written so the whole library ships under one MIT license. Threat-modeling methodology itself (boundaries, assets, attacker calibration, likelihood × impact) is long-standing public practice.
+
+[Back to Episode 1](../../episodes/01-codex-skills/) · [Browse the library](./README.md)

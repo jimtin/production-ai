@@ -1,24 +1,38 @@
 # Skill guides
 
-These pages are the human-facing guides for the public skill library. They explain why each skill exists, the failure mode it prevents, and how to adapt it.
+[Production AI](../../README.md) · [Episode 1 · The Anatomy of a Perfect ChatGPT Skill](../../episodes/01-codex-skills/) · [Installation instructions](../../README.md#quickstart)
 
-The installable Codex payloads live separately under `skills/<name>/`. Install through `scripts/install-skill.sh <name>` so only runtime files are copied into your Codex skills directory.
+Choose a task to open its guide. The skill name takes you to the complete folder with the instructions and supporting files.
 
-| Skill | Kind | Guide | Installable payload |
-|---|---|---|---|
-| client-requirements-to-plan | Planning intake | [guide](client-requirements-to-plan.md) | [payload](../../skills/client-requirements-to-plan/) |
-| clarify-before-build | Planning gate | [guide](clarify-before-build.md) | [payload](../../skills/clarify-before-build/) |
-| feature-design-preflight | Design gate | [guide](feature-design-preflight.md) | [payload](../../skills/feature-design-preflight/) |
-| user-action-coverage-review | Coverage gate | [guide](user-action-coverage-review.md) | [payload](../../skills/user-action-coverage-review/) |
-| frontend-design-quality | Quality gate | [guide](frontend-design-quality.md) | [payload](../../skills/frontend-design-quality/) |
-| test-readiness-preflight | Validation preflight | [guide](test-readiness-preflight.md) | [payload](../../skills/test-readiness-preflight/) |
-| full-app-review | Review orchestrator | [guide](full-app-review.md) | [payload](../../skills/full-app-review/) |
-| codebase-prune-review | Removal gate | [guide](codebase-prune-review.md) | [payload](../../skills/codebase-prune-review/) |
-| error-logging-instrumentation | Observability review | [guide](error-logging-instrumentation.md) | [payload](../../skills/error-logging-instrumentation/) |
-| repo-technical-documentation | Documentation engine | [guide](repo-technical-documentation.md) | [payload](../../skills/repo-technical-documentation/) |
-| nextjs-vercel-analytics | Implementation guide | [guide](nextjs-vercel-analytics.md) | [payload](../../skills/nextjs-vercel-analytics/) |
-| pr-production-gate | Deployment gate | [guide](pr-production-gate.md) | [payload](../../skills/pr-production-gate/) |
-| security-threat-model | Security gate | [guide](security-threat-model.md) | [payload](../../skills/security-threat-model/) |
-| repo-testing-setup | Foundation gate | [guide](repo-testing-setup.md) | [payload](../../skills/repo-testing-setup/) |
-| laptop-currency-maintenance | Ops automation | [guide](laptop-currency-maintenance.md) | [payload](../../skills/laptop-currency-maintenance/) |
-| docker-disk-cleanup | Ops automation | [guide](docker-disk-cleanup.md) | [payload](../../skills/docker-disk-cleanup/) |
+## Plan a project
+
+- [Turn a client brief into testable requirements](client-requirements-to-plan.md) · [`client-requirements-to-plan`](../../skills/client-requirements-to-plan/)
+- [Agree on what to build before writing code](clarify-before-build.md) · [`clarify-before-build`](../../skills/clarify-before-build/)
+- [Check a proposed feature against real constraints](feature-design-preflight.md) · [`feature-design-preflight`](../../skills/feature-design-preflight/)
+
+## Build and test
+
+- [Set up local testing for a repository](repo-testing-setup.md) · [`repo-testing-setup`](../../skills/repo-testing-setup/)
+- [Check a design across screen sizes](frontend-design-quality.md) · [`frontend-design-quality`](../../skills/frontend-design-quality/)
+- [Match each user action to its tests](user-action-coverage-review.md) · [`user-action-coverage-review`](../../skills/user-action-coverage-review/)
+- [Catch missing fixtures, tests and setup steps](test-readiness-preflight.md) · [`test-readiness-preflight`](../../skills/test-readiness-preflight/)
+
+## Review and release
+
+- [Trace security findings back to evidence](security-threat-model.md) · [`security-threat-model`](../../skills/security-threat-model/)
+- [Review the whole application and prioritise fixes](full-app-review.md) · [`full-app-review`](../../skills/full-app-review/)
+- [Review a pull request before release](pr-production-gate.md) · [`pr-production-gate`](../../skills/pr-production-gate/)
+
+## Understand and maintain an app
+
+- [Capture useful evidence when an error occurs](error-logging-instrumentation.md) · [`error-logging-instrumentation`](../../skills/error-logging-instrumentation/)
+- [Add privacy-conscious analytics to Next.js](nextjs-vercel-analytics.md) · [`nextjs-vercel-analytics`](../../skills/nextjs-vercel-analytics/)
+- [Retire obsolete code while preserving behaviour](codebase-prune-review.md) · [`codebase-prune-review`](../../skills/codebase-prune-review/)
+- [Document a repository from its source](repo-technical-documentation.md) · [`repo-technical-documentation`](../../skills/repo-technical-documentation/)
+
+## Maintain your development environment
+
+- [Check the tools on your development machine](laptop-currency-maintenance.md) · [`laptop-currency-maintenance`](../../skills/laptop-currency-maintenance/)
+- [Reclaim Docker storage while protecting active work](docker-disk-cleanup.md) · [`docker-disk-cleanup`](../../skills/docker-disk-cleanup/)
+
+[Back to the series](../../README.md) · [Write your own skill](../../templates/SKILL-template.md)

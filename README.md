@@ -1,104 +1,82 @@
-# production-ai
+# Production AI
 
-**Skills and guardrails that make an AI coding agent prove its work.**
+What’s the last thing you had to explain to ChatGPT three times?
 
-This is a working library, not a prompt collection. Every artifact here was extracted from a real daily-driver setup where AI agents plan features, write code, run containerized test gates, review pull requests, and promote releases to production — with humans setting policy and agents carrying the proof burden.
+Start there. In this series, I’ll show you how to turn the instructions you keep repeating into a skill. You’ll decide when it should run, what it should do and what evidence you want to see before it tells you it’s finished.
 
-The core idea: coding agents optimize for *looks done*. Left alone, they will write plausible code, skip the boring verification, and report success. Everything in this repo exists to redefine "done" as **proven** — with tests, evidence, fail-closed gates, and explicit completion blockers the agent cannot talk its way past.
+**[Start Episode 1](episodes/01-codex-skills/)** · [Browse all 16 skills](docs/skills/) · [Install a skill](#quickstart)
+
+## Episode 1 · The Anatomy of a Perfect ChatGPT Skill
+
+You and I use the same accountant. We can both sign in to the client portal. Can I download your tax return?
+
+Try that question with one rule from my security review skill. Give ChatGPT a second piece of evidence and see which part of its answer changes. Then explore the eight parts of the skill and write a rule of your own.
+
+[Read on Medium (members)](https://appnologyjames.medium.com/the-anatomy-of-a-perfect-chatgpt-skill-9f7e0ff97b40) · [Get the complete skill](skills/security-threat-model/) · [Try the exercise and explore the snippets](episodes/01-codex-skills/)
 
 ## The library
 
-Each skill has two layers:
+Pick the job you’re working on. Each guide explains when to use the skill, what it produces and how to adapt it.
 
-- `skills/<name>/` — the clean installable payload loaded by the agent when the skill triggers.
-- `docs/skills/<name>.md` — the public human guide: why the skill exists, the failure it prevents, and how to adapt it.
+- **I have an idea for an app.** [Turn a brief into requirements](docs/skills/client-requirements-to-plan.md) or [clarify what to build](docs/skills/clarify-before-build.md).
+- **I’m adding a feature.** [Check the design](docs/skills/feature-design-preflight.md) and [map each user action to a test](docs/skills/user-action-coverage-review.md).
+- **I’ve inherited a codebase.** [Review the app](docs/skills/full-app-review.md) or [document how it works](docs/skills/repo-technical-documentation.md).
+- **I’m getting ready to release.** [Check test readiness](docs/skills/test-readiness-preflight.md) and [review security risks](docs/skills/security-threat-model.md).
 
-| Skill | Kind | Guide | Payload |
-|---|---|---|---|
-| client-requirements-to-plan | Planning intake | [guide](docs/skills/client-requirements-to-plan.md) | [payload](skills/client-requirements-to-plan/) |
-| clarify-before-build | Planning gate | [guide](docs/skills/clarify-before-build.md) | [payload](skills/clarify-before-build/) |
-| feature-design-preflight | Design gate | [guide](docs/skills/feature-design-preflight.md) | [payload](skills/feature-design-preflight/) |
-| user-action-coverage-review | Coverage gate | [guide](docs/skills/user-action-coverage-review.md) | [payload](skills/user-action-coverage-review/) |
-| frontend-design-quality | Quality gate | [guide](docs/skills/frontend-design-quality.md) | [payload](skills/frontend-design-quality/) |
-| test-readiness-preflight | Validation preflight | [guide](docs/skills/test-readiness-preflight.md) | [payload](skills/test-readiness-preflight/) |
-| full-app-review | Review orchestrator | [guide](docs/skills/full-app-review.md) | [payload](skills/full-app-review/) |
-| codebase-prune-review | Removal gate | [guide](docs/skills/codebase-prune-review.md) | [payload](skills/codebase-prune-review/) |
-| error-logging-instrumentation | Observability review | [guide](docs/skills/error-logging-instrumentation.md) | [payload](skills/error-logging-instrumentation/) |
-| repo-technical-documentation | Documentation engine | [guide](docs/skills/repo-technical-documentation.md) | [payload](skills/repo-technical-documentation/) |
-| nextjs-vercel-analytics | Implementation guide | [guide](docs/skills/nextjs-vercel-analytics.md) | [payload](skills/nextjs-vercel-analytics/) |
-| pr-production-gate | Deployment gate | [guide](docs/skills/pr-production-gate.md) | [payload](skills/pr-production-gate/) |
-| security-threat-model | Security gate | [guide](docs/skills/security-threat-model.md) | [payload](skills/security-threat-model/) |
-| repo-testing-setup | Foundation gate | [guide](docs/skills/repo-testing-setup.md) | [payload](skills/repo-testing-setup/) |
-| laptop-currency-maintenance | Ops automation | [guide](docs/skills/laptop-currency-maintenance.md) | [payload](skills/laptop-currency-maintenance/) |
-| docker-disk-cleanup | Ops automation | [guide](docs/skills/docker-disk-cleanup.md) | [payload](skills/docker-disk-cleanup/) |
-
-## The patterns
-
-The skills are instances of a small set of system-level patterns, documented in [docs/](docs/):
-
-- [Skill anatomy](docs/skill-anatomy.md) — the structure every skill follows, and why each part earns its place.
-- [The skill graph](docs/skill-graph.md) — skills that invoke skills: orchestrators, specialist gates, and composition rules.
-- [The workspace constitution](docs/workspace-constitution.md) — one `AGENTS.md` that governs every repo in a workspace ([template](templates/AGENTS-workspace-template.md)).
-- [PR production gate](docs/patterns/pr-production-gate.md) — a fail-closed, container-only review-and-deploy train owned by your own machine.
-- [The learning loop](docs/patterns/learning-loop.md) — a nightly automation that mines the agent's own sessions and proposes skill improvements, safely.
-- [Sync and backup](docs/patterns/sync-and-backup.md) — version-controlling your agent configuration with redaction and fail-closed pushes.
+[All 16 guides and installable skills](docs/skills/) · [Template for your own skill](templates/SKILL-template.md)
 
 ## Quickstart
 
-Install a skill into Codex CLI:
+You can [try the first exercise in ChatGPT](episodes/01-codex-skills/#try-one-rule-in-chatgpt) without installing anything.
+
+For the complete example in **Codex**, use Git and Bash. Clone this repository once, then open the project folder.
 
 ```bash
 git clone https://github.com/jimtin/production-ai.git
 cd production-ai
-scripts/install-skill.sh clarify-before-build
 ```
 
-Then ask your agent to plan something substantial — the skill triggers on planning requests, or invoke it directly with `$clarify-before-build`. For early client discovery work, install `client-requirements-to-plan` first and use it to turn client notes into a saved plan before the build gates begin.
-
-Adopt the workspace constitution:
+Review the [skill instructions](skills/security-threat-model/SKILL.md) and [supporting files](skills/security-threat-model/) first. The [installer](scripts/install-skill.sh) **replaces an existing folder with the same name**. This example stops if you already have a copy.
 
 ```bash
-cp production-ai/templates/AGENTS-workspace-template.md ~/workspace/AGENTS.md
+name=security-threat-model
+base="${CODEX_HOME:-$HOME/.codex}"
+dest="$base/skills/$name"
+if [ -e "$dest" ] || [ -L "$dest" ]
+then
+  echo "Existing skill found."
+  echo "Review your copy first."
+else
+  ./scripts/install-skill.sh "$name"
+fi
 ```
 
-Then edit it down: delete every rule you cannot or will not enforce. A constitution the gates don't back up is worse than no constitution — the agent learns the rules are decorative.
+Look for `Installed security-threat-model` and the destination folder. In a project you own, try the [example prompt and report check](episodes/01-codex-skills/#try-the-complete-skill-in-codex). For a different skill, use its folder name from the [catalogue](docs/skills/) in the `name` line.
 
-Validate the library (used by CI on every push):
+## The patterns
 
-```bash
-./scripts/validate.sh        # structure: frontmatter, references, docs, clean payloads
-./scripts/privacy-scan.sh    # denylist sweep + gitleaks, fail closed
-```
-
-## Portability
-
-These artifacts are written for [OpenAI Codex CLI](https://github.com/openai/codex) (skills live in `~/.codex/skills/`, workspace rules in `AGENTS.md`, cross-references use `$skill-name`). The patterns port directly to other agent harnesses:
-
-- **Claude Code**: skills go to `~/.claude/skills/`, workspace rules go in `CLAUDE.md`, and `$skill-name` references become skill-name mentions or slash commands. The anatomy (frontmatter description as trigger, progressive-disclosure references, scripts with tests) is identical.
-- **Anything else**: the gates are prose contracts. Any harness that can load instructions conditionally can run them.
-
-## What is deliberately not here
-
-This is the public, sanitized derivative of a private setup. Excluded on purpose:
-
-- Client-specific CI integrations and business-domain skills (a market-research/ROI reporting skill, client API contracts).
-- Cached data of any kind — API responses, market data, databases, fixtures with real-world records.
-- Session logs, learning-loop summaries, and automation state — even sanitized ones.
-- Real channel IDs, hostnames, repo names, and absolute paths — replaced with placeholders.
-
-The privacy guarantee is structural, not a one-time cleanup: [CI runs a fail-closed denylist sweep plus gitleaks](.github/workflows/ci.yml) on every push, using the same approach as the private setup it came from. Promotion from the private library into this repo is always a manual, reviewed step — never automated.
+- [Skill anatomy](docs/skill-anatomy.md) and the [skill graph](docs/skill-graph.md) explain how to write skills and connect them.
+- [Workspace rules](docs/workspace-constitution.md) describe how one [AGENTS.md template](templates/AGENTS-workspace-template.md) can apply across projects. From the repository root, open `templates/AGENTS-workspace-template.md` and copy the rules you can enforce into your workspace’s `AGENTS.md`. Keep any existing project instructions.
+- [The PR production gate](docs/patterns/pr-production-gate.md) explains how to check a proposed change on your own machine.
+- [The learning loop](docs/patterns/learning-loop.md) and [sync and backup](docs/patterns/sync-and-backup.md) cover improving and preserving your setup.
 
 ## Published videos
 
-The public companion channel is [Building The Age of AI](https://www.youtube.com/@building-the-age-of-ai). Published videos that map to this repo:
+On [Building The Age of AI](https://www.youtube.com/@building-the-age-of-ai), I explore the ideas behind these skills.
 
-| Video | What it covers | Related artifacts |
-|---|---|---|
-| [What It Actually Takes to Build the Age of AI](https://www.youtube.com/watch?v=ZxtLxXH-r4U) | Channel introduction: why building reliable AI systems is a systems-design problem, not just a prompting problem. | [Skill anatomy](docs/skill-anatomy.md), [skill graph](docs/skill-graph.md) |
-| [How to Actually Scale Your Agentic AI Workflows](https://www.youtube.com/watch?v=FlaiPTj7ifA) | Local automated testing, regression protection, security scans, unit/integration/E2E layers, and Docker as the execution boundary. | [repo-testing-setup](docs/skills/repo-testing-setup.md), [test-readiness-preflight](docs/skills/test-readiness-preflight.md) |
-| [Stop Trusting Your AI Agent: Build a GitHub CI/CD Pipeline](https://www.youtube.com/watch?v=A-A2WY4JuSU) | Version control, CI/CD framing, and the move from trusting the agent to making it run checks. | [pr-production-gate](docs/skills/pr-production-gate.md), [repo-testing-setup](docs/skills/repo-testing-setup.md) |
-| [What If Your AI Code Fixed Its Own Tech Debt?](https://www.youtube.com/watch?v=_lQJIqvI8_s) | The Production AI skill ecosystem: planning, testing, logging, threat modeling, CI/CD, self-improvement, and reducing technical debt. | [The library](#the-library), [learning loop](docs/patterns/learning-loop.md) |
+- [What It Actually Takes to Build the Age of AI](https://www.youtube.com/watch?v=ZxtLxXH-r4U) explains how the pieces fit together.
+- [How to Actually Scale Your Agentic AI Workflows](https://www.youtube.com/watch?v=FlaiPTj7ifA) covers local testing and regression checks.
+- [Stop Trusting Your AI Agent: Build a GitHub CI/CD Pipeline](https://www.youtube.com/watch?v=A-A2WY4JuSU) walks through version control and automated checks.
+- [What If Your AI Code Fixed Its Own Tech Debt?](https://www.youtube.com/watch?v=_lQJIqvI8_s) connects planning, review and maintenance.
+
+## Portability
+
+The [installer](scripts/install-skill.sh) targets [Codex](https://github.com/openai/codex). For Claude Code or another assistant, adapt the install location, workspace instructions and references to other skills to suit the tool you use.
+
+## What is deliberately not here
+
+I review each skill before adding it to this public library. Keep client integrations, credentials, private paths, session logs and real customer data out of contributions. Use fictional examples. The [structure check](scripts/validate.sh) and [privacy scan](scripts/privacy-scan.sh) run locally.
 
 ## License
 
-[MIT](LICENSE). Build on it, ship it, write about it — attribution appreciated.
+[MIT](LICENSE). You’re welcome to adapt these skills and share what you build.
