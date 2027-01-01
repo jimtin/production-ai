@@ -68,6 +68,7 @@ export function detectActiveGate(containers) {
 export function buildPrunePlan({ activeGateMode, ageFilter, skipVolumes, volumeAllSupported }) {
   const ageArgs = activeGateMode ? ["--filter", `until=${ageFilter}`] : [];
   const volumeArgs = volumeAllSupported ? ["volume", "prune", "-a", "-f"] : ["volume", "prune", "-f"];
+  /** @type {Array<ReturnType<typeof commandStep> | {id: string, type: "skip", reason: string} | {id: string, type: "volume-check"}>} */
   const steps = [
     commandStep("container-prune", ["container", "prune", "-f"]),
     commandStep("network-prune", ["network", "prune", "-f"]),
@@ -84,6 +85,7 @@ export function buildPrunePlan({ activeGateMode, ageFilter, skipVolumes, volumeA
   return steps;
 }
 
+/** @returns {{id: string, type: "command", command: "docker", args: string[]}} */
 function commandStep(id, args) {
   return { id, type: "command", command: "docker", args };
 }
@@ -152,24 +154,22 @@ export async function runCleanup(options, runner = runCommand) {
       return await finishReport(report, reportDir);
     }
 
+    let volumeCheck;
     for (const step of plan) {
       if (step.type === "skip") {
         report.steps.push({ ...step, status: "skipped" });
         continue;
       }
       if (step.type === "volume-check") {
-        const volumeCheck = await checkDanglingVolumeAttachments(runner);
+        volumeCheck = await checkDanglingVolumeAttachments(runner);
         report.steps.push({ ...step, status: volumeCheck.ok ? "passed" : "blocked", ...volumeCheck });
-        if (!volumeCheck.ok) {
-          report.blockers.push("Dangling volumes still appear attached to containers; skipped volume prune.");
-          report.steps.push({
-            id: "volume-prune",
-            type: "skip",
-            status: "skipped",
-            reason: "dangling volume attachment check failed"
-          });
-          continue;
-        }
+        continue;
+      }
+      // Require an affirmative check at dispatch, even if the plan changes.
+      if (step.id === "volume-prune" && volumeCheck?.ok !== true) {
+        const reason = volumeCheck?.reason ?? "volume attachment check missing";
+        report.blockers.push(`Skipped volume prune: ${reason}.`);
+        report.steps.push({ id: step.id, type: "skip", status: "skipped", reason });
         continue;
       }
       const result = await safeRun(runner, step.command, step.args);
@@ -203,13 +203,23 @@ async function checkDanglingVolumeAttachments(runner) {
     .map((line) => line.trim())
     .filter(Boolean);
   const attached = [];
+  const unverified = [];
   for (const name of names) {
     const containers = await safeRun(runner, "docker", ["ps", "-a", "--filter", `volume=${name}`, "-q"]);
-    if (containers.stdout.trim()) {
+    if (containers.exitCode !== 0) {
+      unverified.push(name);
+    } else if (containers.stdout.trim()) {
       attached.push(name);
     }
   }
-  return { ok: attached.length === 0, volumes: names, attachedVolumes: attached };
+  const details = { volumes: names, attachedVolumes: attached };
+  if (unverified.length) {
+    return { ...details, ok: false, reason: "volume attachment inspection failed", unverifiedVolumes: unverified };
+  }
+  if (attached.length) {
+    return { ...details, ok: false, reason: "dangling volumes are still attached" };
+  }
+  return { ...details, ok: true };
 }
 
 async function acquireLock(lockDir) {
